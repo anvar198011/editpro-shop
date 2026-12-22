@@ -62,7 +62,7 @@ Bu sahifa Telegram'dan tashqarida ochildi. Sotib olish faqat bot ichida ishlaydi
 </div>
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
-const inTelegram = !!(tg && tg.initData);
+const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
 const fmt = (n) => n.toLocaleString("ru-RU").replace(/[\s,]/g, " ") + " so'm";
 let busy = false;
 function buy(p) {
