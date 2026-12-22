@@ -1,0 +1,16 @@
+[
+  {
+    "id": "editpro",
+    "name": "EDITPRO TOOL",
+    "price": 55000,
+    "emoji": "🎬",
+    "description": "Adobe Premiere Pro uchun montaj paneli",
+    "features": [
+      "Bir martalik to'lov",
+      "Bitta kompyuter uchun litsenziya",
+      "Kalitni bot to'lovdan keyin o'zi beradi"
+    ],
+    "download_url": "",
+    "license_id": "EDITPROTOOL"
+  }
+]
