@@ -4,29 +4,41 @@
     "name": "EDITPRO TOOL",
     "price": 55000,
     "emoji": "🎬",
-    "image": "editpro.png",
+    "image": "editpro_tool.svg",
     "scheme": "ept",
-    "description": "Avtomatik ko'p kamerali montaj paneli",
-    "features": ["Bir martalik to'lov", "Bitta kompyuter uchun litsenziya", "Kalitni bot to'lovdan keyin o'zi beradi"]
+    "description": "Perexodlar, Slow-Mo, Nest, Warp va Zoom — bir tugmada",
+    "features": [
+      "Film burn perexodlar, Slow-Mo, Warp, Zoom",
+      "Bitta kompyuter uchun litsenziya",
+      "Kalitni bot to'lovdan keyin o'zi beradi"
+    ]
   },
   {
     "id": "jkpro",
     "name": "JK.Pro",
     "price": 50000,
     "emoji": "🎞",
-    "image": "jkpro.png",
+    "image": "jkpro_v2.svg",
     "scheme": "jkpro",
     "description": "Keyframe va preset paneli (Premiere Pro)",
-    "features": ["Keyframe, Bezier, Presetlar, Track", "Bitta kompyuter uchun litsenziya", "Kalitni bot to'lovdan keyin o'zi beradi"]
+    "features": [
+      "Keyframe, Bezier, Presetlar, Track",
+      "Bitta kompyuter uchun litsenziya",
+      "Kalitni bot to'lovdan keyin o'zi beradi"
+    ]
   },
   {
     "id": "colormatch",
     "name": "JK.Color Match",
     "price": 77000,
     "emoji": "🎨",
-    "image": "colormatch.png",
+    "image": "colormatch_v2.svg",
     "scheme": "jkcm",
     "description": "LUT yasash va rang moslash dasturi",
-    "features": ["Bir martalik to'lov", "Bitta kompyuter uchun litsenziya", "Kalitni bot to'lovdan keyin o'zi beradi"]
+    "features": [
+      "Bir martalik to'lov",
+      "Bitta kompyuter uchun litsenziya",
+      "Kalitni bot to'lovdan keyin o'zi beradi"
+    ]
   }
 ]
