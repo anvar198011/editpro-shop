@@ -40,5 +40,25 @@
       "Bitta kompyuter uchun litsenziya",
       "Kalitni bot to'lovdan keyin o'zi beradi"
     ]
+  },
+  {
+    "id": "epbeta",
+    "name": "EDITPROBETA",
+    "emoji": "🎬",
+    "image": "epbeta.svg",
+    "info_image": "epbeta_info.svg",
+    "scheme": "epb",
+    "description": "Ko'p kamerali montaj — Premiere Pro paneli",
+    "features": [
+      "Muddatli litsenziya (o'zingiz tanlaysiz)",
+      "Bitta kompyuter uchun",
+      "Kalitni bot to'lovdan keyin o'zi beradi"
+    ],
+    "tiers": [
+      { "label": "1 oy", "days": 30, "price": 100000 },
+      { "label": "3 oy", "days": 90, "price": 250000 },
+      { "label": "6 oy", "days": 180, "price": 450000 },
+      { "label": "Umrbod", "days": 0, "price": 1250000, "price_text": "$100" }
+    ]
   }
 ]

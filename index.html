@@ -15,27 +15,38 @@
     --card: var(--tg-theme-secondary-bg-color, #f2f2f7);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:0 0 24px}
-  header{padding:20px 16px 8px}
-  h1{font-size:24px;margin:0 0 4px}
-  .sub{color:var(--hint);font-size:14px;margin:0}
-  .list{display:flex;flex-direction:column;gap:16px;padding:14px 16px}
-  .card{background:var(--card);border-radius:18px;overflow:hidden}
+  body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:0 0 18px}
+  header{padding:14px 14px 4px}
+  h1{font-size:20px;margin:0 0 2px}
+  .sub{color:var(--hint);font-size:13px;margin:0}
+  .list{display:flex;flex-direction:column;gap:10px;padding:10px 12px}
+  .card{background:var(--card);border-radius:14px;overflow:hidden}
   .banner{display:block;width:100%;aspect-ratio:1080/648;object-fit:cover;background:#15121f}
-  .body{padding:14px 16px 16px}
-  .name{font-weight:700;font-size:19px;margin:0 0 3px}
-  .desc{color:var(--hint);font-size:14px;margin:0}
-  ul{list-style:none;padding:0;margin:12px 0}
-  .card li{font-size:14px;padding:3px 0}
-  .card li::before{content:"✓";color:var(--btn);font-weight:700;margin-right:8px}
-  .bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-  .price{font-weight:700;font-size:20px}
-  .buy{border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:600;background:var(--btn);color:var(--btn-text);cursor:pointer}
+  .body{padding:10px 13px 13px}
+  .name{font-weight:700;font-size:17px;margin:0 0 2px}
+  .desc{color:var(--hint);font-size:13px;margin:0}
+  ul{list-style:none;padding:0;margin:8px 0 0}
+  .card li{font-size:13px;padding:2px 0;color:var(--hint)}
+  .card li::before{content:"✓";color:var(--btn);font-weight:700;margin-right:7px}
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .price{font-weight:700;font-size:18px}
+  .buy{border:none;border-radius:11px;padding:10px 20px;font-size:14px;font-weight:600;background:var(--btn);color:var(--btn-text);cursor:pointer}
   .buy:disabled{opacity:.5}
-  .steps{margin:6px 16px 0;padding:14px 16px;border-radius:16px;border:1px solid var(--card)}
-  .steps h2{font-size:15px;margin:0 0 8px}
-  .steps ol{margin:0;padding-left:20px;color:var(--hint);font-size:14px;line-height:1.6}
-  .notice{margin:8px 16px 0;padding:10px 12px;border-radius:12px;background:#fff3cd;color:#6b5300;font-size:13px}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .tier{display:flex;flex-direction:column;align-items:center;gap:1px;border:none;border-radius:11px;padding:9px 6px;background:var(--btn);color:var(--btn-text);cursor:pointer}
+  .tier .t-label{font-size:13px;font-weight:600;opacity:.9}
+  .tier .t-price{font-size:15px;font-weight:700}
+  .tier:disabled{opacity:.5}
+  .expand{cursor:pointer}
+  .toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;border:none;border-radius:11px;padding:11px 14px;font-size:14px;font-weight:600;background:var(--btn);color:var(--btn-text);cursor:pointer}
+  .toggle .arr{transition:transform .2s}
+  .open .toggle .arr{transform:rotate(180deg)}
+  .info{display:block;width:100%;height:auto;margin-top:10px;border-radius:11px}
+  .card:not(.open) .tiers,.card:not(.open) .info{display:none}
+  .steps{margin:4px 14px 0;padding:11px 14px;border-radius:13px;border:1px solid var(--card)}
+  .steps h2{font-size:14px;margin:0 0 6px}
+  .steps ol{margin:0;padding-left:18px;color:var(--hint);font-size:13px;line-height:1.5}
+  .notice{margin:6px 14px 0;padding:9px 11px;border-radius:11px;background:#fff3cd;color:#6b5300;font-size:12px}
   .hidden{display:none !important}
 </style>
 </head>
@@ -65,15 +76,19 @@
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
 const fmt = (n) => n.toLocaleString("ru-RU").replace(/[\s,]/g, " ") + " so'm";
+const priceText = (o) => o.price_text || fmt(o.price);
 let busy = false;
 
-function buy(p){
+function send(payload){
   if(!inTelegram){ alert("Sotib olish faqat Telegram bot ichida ishlaydi."); return; }
   if(busy) return;
-  const send = () => { busy = true; tg.sendData(JSON.stringify({ action:"buy", product_id:p.id })); };
-  const q = `${p.name} — ${fmt(p.price)}. Sotib olasizmi?`;
-  if(tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) tg.showConfirm(q,(ok)=>{ if(ok) send(); });
-  else send();
+  busy = true;
+  tg.sendData(JSON.stringify(payload));
+}
+function confirmBuy(title, payload){
+  const q = title + ". Sotib olasizmi?";
+  if(tg && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) tg.showConfirm(q,(ok)=>{ if(ok) send(payload); });
+  else send(payload);
 }
 
 function render(products){
@@ -83,19 +98,57 @@ function render(products){
     const card = document.createElement("div");
     card.className = "card";
     let img = "";
-    if(p.image) img = `<img class="banner" src="${p.image}?v=3" alt="" onerror="this.style.display='none'">`;
-    card.innerHTML = img + `<div class="body">
-        <p class="name"></p><p class="desc"></p>
-        <ul></ul>
-        <div class="bottom"><div class="price"></div><button class="buy">Sotib olish</button></div>
-      </div>`;
+    if(p.image) img = `<img class="banner" src="${p.image}?v=4" alt="" onerror="this.style.display='none'">`;
+    card.innerHTML = img + `<div class="body"><p class="name"></p><p class="desc"></p><ul></ul><div class="area"></div></div>`;
     card.querySelector(".name").textContent = p.name;
     card.querySelector(".desc").textContent = p.description || "";
     const ul = card.querySelector("ul");
     (p.features || []).forEach(f => { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
     if(!ul.children.length) ul.remove();
-    card.querySelector(".price").textContent = fmt(p.price);
-    card.querySelector(".buy").onclick = () => buy(p);
+
+    const area = card.querySelector(".area");
+    if(Array.isArray(p.tiers) && p.tiers.length){
+      const grid = document.createElement("div");
+      grid.className = "tiers";
+      p.tiers.forEach((t, i) => {
+        const b = document.createElement("button");
+        b.className = "tier";
+        b.innerHTML = `<span class="t-label"></span><span class="t-price"></span>`;
+        b.querySelector(".t-label").textContent = t.label;
+        b.querySelector(".t-price").textContent = t.price_text || fmt(t.price);
+        b.onclick = () => confirmBuy(`${p.name} — ${t.label} (${t.price_text || fmt(t.price)})`, { action:"buy", product_id:p.id, tier:i });
+        grid.appendChild(b);
+      });
+      // Narxlar yopiq turadi: kartochka bosilganda ochiladi
+      const tog = document.createElement("button");
+      tog.className = "toggle";
+      tog.setAttribute("aria-expanded", "false");
+      tog.innerHTML = `<span>Batafsil va narxlar</span><span class="arr">▾</span>`;
+      card.classList.add("expand");
+      card.onclick = (e) => {
+        if(e.target.closest(".tiers")) return;
+        const open = card.classList.toggle("open");
+        tog.setAttribute("aria-expanded", String(open));
+        if(open) tog.scrollIntoView({ behavior:"smooth", block:"start" });
+      };
+      area.append(tog);
+      if(p.info_image){
+        const info = document.createElement("img");
+        info.className = "info";
+        info.src = p.info_image + "?v=4";
+        info.alt = p.name + " qanday ishlaydi";
+        info.onerror = () => info.remove();
+        area.append(info);
+      }
+      area.append(grid);
+    } else {
+      const row = document.createElement("div");
+      row.className = "bottom";
+      row.innerHTML = `<div class="price"></div><button class="buy">Sotib olish</button>`;
+      row.querySelector(".price").textContent = priceText(p);
+      row.querySelector(".buy").onclick = () => confirmBuy(`${p.name} — ${priceText(p)}`, { action:"buy", product_id:p.id });
+      area.appendChild(row);
+    }
     list.appendChild(card);
   });
 }
